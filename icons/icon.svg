@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4C81"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="14"/>
+  <!-- 4-point AI Spark -->
+  <path d="M256 100 L292 192 L384 228 L292 264 L256 356 L220 264 L128 228 L220 192 Z" fill="#FFFFFF"/>
+  <!-- Vault stack bars -->
+  <rect x="138" y="372" width="236" height="28" rx="14" fill="#99F6E4"/>
+  <rect x="172" y="414" width="168" height="24" rx="12" fill="#FFFFFF" opacity="0.9"/>
+</svg>

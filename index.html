@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F4C81" />
+  <meta name="description" content="Kho Lưu Trữ & Chuyển Đổi Gemini Gem, ChatGPT Custom GPT, Skill, Siêu Câu Lệnh 5 Khối sang chuẩn Google Antigravity — Phát triển bởi Dr Xuân Hạnh." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kho AI Antigravity" />
+
+  <title>Kho AI &amp; Skill Antigravity — Dr Xuân Hạnh</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+
+  <!-- Google Fonts: Be Vietnam Pro (tối ưu hiển thị tiếng Việt sắc nét) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#F8FAFC',
+              primary: '#0F4C81',
+              primaryDark: '#0A365C',
+              teal: '#0D9488',
+              tealDark: '#0F766E',
+              light: '#EBF4FA'
+            }
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css?v=1.0" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 min-h-screen flex flex-col antialiased selection:bg-[#0D9488]/20 selection:text-[#0F4C81]">
+
+  <!-- ==================== CẢNH BÁO TRÌNH DUYỆT PHỤ (ZALO / MESSENGER / FACEBOOK) ==================== -->
+  <div id="inapp-browser-banner" class="no-print hidden bg-amber-100 border-b-2 border-amber-400 text-amber-950 px-4 py-3 shadow-sm" role="alert">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 min-w-0 flex-1">
+        <span class="text-xl leading-none shrink-0 mt-0.5">⚠️</span>
+        <p class="text-xs sm:text-sm font-medium leading-snug">
+          <strong class="font-bold">Bạn đang mở trong trình duyệt phụ của Zalo / Facebook / Messenger</strong> — không lưu dữ liệu ổn định và không cài được App.
+          Vui lòng bấm <strong>dấu 3 chấm (⋮)</strong> (hoặc nút Chia sẻ) &rarr; chọn <strong>"Mở bằng trình duyệt (Safari / Chrome)"</strong>.
+        </p>
+      </div>
+      <button id="btn-copy-inapp-url" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0">
+        📋 Sao chép link
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0F4C81] to-[#0D9488] flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z" fill="currentColor" fill-opacity="0.22"/>
+              <path d="M4 21h16" stroke="#99F6E4" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold text-[#0F4C81] leading-tight truncate">
+              Kho AI &amp; Skill <span class="text-[#0D9488]">Google Antigravity</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 truncate">
+              Lưu trữ &amp; chuyển đổi Gem, GPT, Skill, Siêu Câu Lệnh — Dr Xuân Hạnh (xAI)
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex flex-wrap items-center gap-2 ml-auto shrink-0">
+          <!-- Network Status Badge -->
+          <span id="network-status-badge" class="network-badge online inline-flex items-center px-2.5 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap">
+            <span id="network-status-text">✓ Sẵn sàng (Offline 100%)</span>
+          </span>
+
+          <!-- Font Size Controls -->
+          <div class="hidden md:flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200" title="Điều chỉnh cỡ chữ">
+            <button id="btn-font-dec" type="button" class="px-2 py-1 text-xs font-semibold text-slate-700 hover:bg-white hover:text-[#0F4C81] rounded-md transition" aria-label="Giảm cỡ chữ">A-</button>
+            <button id="btn-font-reset" type="button" class="px-1.5 py-1 text-xs font-medium text-slate-500 hover:bg-white rounded-md transition" aria-label="Cỡ chữ mặc định">100%</button>
+            <button id="btn-font-inc" type="button" class="px-2 py-1 text-xs font-bold text-slate-700 hover:bg-white hover:text-[#0F4C81] rounded-md transition" aria-label="Tăng cỡ chữ">A+</button>
+          </div>
+
+          <!-- Install PWA Button -->
+          <button id="btn-install-pwa" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0D9488]/10 text-[#0F766E] hover:bg-[#0D9488] hover:text-white font-semibold text-xs sm:text-sm border border-[#0D9488]/35 transition whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Cài App</span>
+          </button>
+
+          <!-- Gemini API Settings (Optional for AI Standardization) -->
+          <button id="btn-open-settings" type="button" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-semibold text-xs sm:text-sm shadow-sm transition whitespace-nowrap">
+            <span id="api-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-amber-400/30 shrink-0"></span>
+            <span>Cài đặt Gemini AI</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CHỨC NĂNG 3: THANH SAO LƯU & ĐỒNG BỘ DỮ LIỆU ==================== -->
+  <div class="no-print bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-new-item-top" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0F4C81] to-[#0D9488] hover:opacity-95 text-white font-bold text-sm shadow-sm transition">
+          <span>＋ Thêm mới Gem / Skill</span>
+        </button>
+        <span id="vault-total-pill" class="px-3 py-1.5 rounded-xl bg-[#EBF4FA] text-[#0F4C81] text-xs sm:text-sm font-bold border border-[#0F4C81]/15">
+          0 mục đã lưu
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-export-json" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-[#EBF4FA] text-slate-700 hover:text-[#0F4C81] font-semibold text-xs sm:text-sm border border-slate-200 transition">
+          <span>📤 Xuất Kho (.json)</span>
+        </button>
+
+        <label for="input-import-json" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-[#0F766E] font-semibold text-xs sm:text-sm border border-slate-200 cursor-pointer transition">
+          <span>📥 Nhập từ file (.json)</span>
+        </label>
+        <input id="input-import-json" type="file" accept=".json,application/json" class="sr-only" />
+
+        <button id="btn-export-markdown" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 hover:bg-[#0D9488] text-[#0F766E] hover:text-white font-semibold text-xs sm:text-sm border border-[#0D9488]/30 transition">
+          <span>📘 Xuất Sổ tay (.md)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN 2-COLUMN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ==================== CỘT TRÁI: BỘ LỌC & DANH SÁCH TRỢ LÝ ==================== -->
+      <aside class="lg:col-span-5 space-y-4">
+        <!-- Search & Filter Card -->
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 space-y-3.5">
+          <!-- Instant Search -->
+          <div class="relative">
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-input" type="search" placeholder="Tìm theo tên, nội dung câu lệnh, tag..."
+              class="w-full pl-11 pr-9 py-2.5 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/20 outline-none text-sm sm:text-base transition" />
+            <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-bold" aria-label="Xóa từ khóa">×</button>
+          </div>
+
+          <!-- Source Quick Filter Chips -->
+          <div>
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1.5">Lọc theo nguồn gốc:</div>
+            <div id="source-filter-bar" class="flex flex-wrap gap-1.5">
+              <button type="button" data-source-filter="ALL" class="filter-chip active">Tất cả</button>
+              <button type="button" data-source-filter="Gemini Gem" class="filter-chip">Gemini Gem</button>
+              <button type="button" data-source-filter="ChatGPT Custom GPT" class="filter-chip">ChatGPT GPT</button>
+              <button type="button" data-source-filter="Antigravity Skill" class="filter-chip">Antigravity Skill</button>
+              <button type="button" data-source-filter="Siêu Câu Lệnh" class="filter-chip">Siêu Câu Lệnh</button>
+              <button type="button" data-source-filter="Kịch bản Video / Y khoa" class="filter-chip">Kịch bản Video / Y khoa</button>
+            </div>
+          </div>
+
+          <!-- Category Filter Select -->
+          <div class="flex items-center gap-2">
+            <label for="category-filter" class="text-xs font-bold text-slate-500 uppercase tracking-wide shrink-0">Lĩnh vực:</label>
+            <select id="category-filter" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 focus:border-[#0D9488] outline-none">
+              <option value="ALL">Tất cả lĩnh vực</option>
+              <option value="Y khoa &amp; Lâm sàng">Y khoa &amp; Lâm sàng</option>
+              <option value="Sản xuất Video &amp; Reels">Sản xuất Video &amp; Reels</option>
+              <option value="Lập trình &amp; Tự động hóa">Lập trình &amp; Tự động hóa</option>
+              <option value="Học tập &amp; Nghiên cứu">Học tập &amp; Nghiên cứu</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Saved Items List -->
+        <div id="items-list" class="space-y-3"></div>
+      </aside>
+
+      <!-- ==================== CỘT PHẢI: CHI TIẾT, BỘ CHUYỂN ĐỔI ANTIGRAVITY & SOẠN THẢO ==================== -->
+      <section id="workspace-panel" class="scroll-mt-24 lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 min-h-[540px] flex flex-col">
+
+        <!-- EMPTY STATE (chỉ hiện khi xóa hết kho) -->
+        <div id="empty-workspace" class="hidden flex-1 flex-col items-center justify-center text-center py-12 px-4">
+          <div class="w-16 h-16 rounded-2xl bg-[#EBF4FA] text-[#0F4C81] flex items-center justify-center mb-4 text-3xl">✨</div>
+          <h2 class="text-xl font-bold text-[#0F4C81] mb-2">Chưa chọn mục nào</h2>
+          <p class="text-slate-600 max-w-md mb-5">
+            Chọn một Gem / Skill ở cột bên trái để xem chi tiết &amp; chuyển đổi sang Google Antigravity, hoặc tạo mới ngay.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="btn-empty-new" type="button" class="px-5 py-3 rounded-xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-bold text-sm sm:text-base transition">
+              ＋ Thêm mới ngay
+            </button>
+            <button id="btn-restore-templates" type="button" class="px-4 py-3 rounded-xl bg-teal-50 hover:bg-teal-100 text-[#0F766E] font-semibold text-sm border border-teal-200 transition">
+              ♻️ Nạp lại 3 mẫu khởi tạo
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== CHẾ ĐỘ XEM CHI TIẾT & CHUYỂN ĐỔI 1-CLICK ==================== -->
+        <div id="detail-view" class="hidden flex-col space-y-5">
+          <!-- Item Header & Action Controls -->
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200">
+            <div class="min-w-0 flex-1 space-y-2">
+              <div id="detail-badges" class="flex flex-wrap items-center gap-2"></div>
+              <h2 id="detail-title" class="text-xl sm:text-2xl font-extrabold text-[#0F4C81] leading-snug break-words"></h2>
+              <div id="detail-meta" class="text-xs sm:text-sm text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a id="detail-source-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EBF4FA] hover:bg-[#0F4C81] text-[#0F4C81] hover:text-white font-semibold text-xs sm:text-sm border border-[#0F4C81]/20 transition">
+                🔗 Mở link gốc
+              </a>
+              <button id="btn-edit-item" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm border border-slate-200 transition">
+                ✏️ Sửa
+              </button>
+              <button id="btn-duplicate-item" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200 transition">
+                📑 Nhân bản
+              </button>
+              <button id="btn-delete-item" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs sm:text-sm border border-red-200 transition">
+                🗑️ Xóa
+              </button>
+            </div>
+          </div>
+
+          <!-- CHỨC NĂNG 2: BỘ CHUYỂN ĐỔI SANG CHUẨN GOOGLE ANTIGRAVITY (1-CLICK) -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-[#EBF4FA] via-white to-teal-50/70 border-2 border-[#0F4C81]/20 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-extrabold text-[#0F4C81] flex items-center gap-1.5">
+                🚀 Chuyển đổi 1-Click sang chuẩn Google Antigravity
+              </h3>
+              <span class="text-xs font-semibold text-[#0F766E]">Sẵn sàng chạy trên Windows &amp; Antigravity</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button id="btn-copy-5block" type="button" class="py-3 px-3.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-1.5 text-center">
+                <span>📋 Copy Siêu Câu Lệnh 5 Khối</span>
+              </button>
+              <button id="btn-download-skill-md" type="button" class="py-3 px-3.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-1.5 text-center">
+                <span>📥 Tải file Skill chuẩn (.md)</span>
+              </button>
+              <button id="btn-ai-standardize" type="button" class="py-3 px-3.5 rounded-xl bg-white hover:bg-amber-50 text-[#0F4C81] font-bold text-sm border-2 border-[#0F4C81]/35 shadow-sm transition flex items-center justify-center gap-1.5 text-center">
+                <span>🤖 Chuẩn hóa bằng AI</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Standardization Output Panel (hidden until triggered) -->
+          <div id="ai-result-panel" class="hidden rounded-2xl border-2 border-[#0D9488]/50 bg-teal-50/40 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 id="ai-result-title" class="font-bold text-sm sm:text-base text-[#0F4C81]">🤖 Kết quả chuẩn hóa Siêu Câu Lệnh 5 Khối (Gemini AI)</h4>
+              <button id="btn-close-ai-panel" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg hover:bg-white transition">✕ Đóng</button>
+            </div>
+
+            <div id="ai-loading-box" class="hidden items-center gap-3 py-3 px-4 rounded-xl bg-white border border-teal-200">
+              <div class="vault-spinner shrink-0"></div>
+              <div class="text-sm font-semibold text-[#0F4C81]" id="ai-loading-status">Đang phân tích câu lệnh gốc và viết lại thành Siêu Câu Lệnh 5 khối chuẩn Antigravity...</div>
+            </div>
+
+            <div id="ai-error-box" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm space-y-2">
+              <p id="ai-error-msg"></p>
+              <button type="button" class="btn-open-settings-inline px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm transition">
+                Mở Cài đặt Gemini API Key
+              </button>
+            </div>
+
+            <div id="ai-output-wrap" class="hidden space-y-3">
+              <textarea id="ai-output-text" rows="12" class="w-full p-3.5 rounded-xl border border-teal-300 bg-white font-mono text-sm leading-relaxed text-slate-800 focus:border-[#0F4C81] outline-none"></textarea>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-apply-ai-result" type="button" class="px-4 py-2.5 rounded-xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-bold text-sm transition">
+                  💾 Lưu thay thế vào mục này
+                </button>
+                <button id="btn-copy-ai-result" type="button" class="px-4 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white font-bold text-sm transition">
+                  📋 Copy kết quả AI
+                </button>
+                <button id="btn-download-ai-skill" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F4C81] font-bold text-sm border border-slate-300 transition">
+                  📥 Tải file Skill (.md) từ bản AI
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Tabs: Original Prompt | 5-Block Antigravity | YAML Skill .md -->
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="tablist">
+                <button type="button" data-preview-tab="raw" class="preview-tab-btn active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">📄 Câu lệnh gốc</button>
+                <button type="button" data-preview-tab="fiveblock" class="preview-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">🧱 Xem 5 Khối</button>
+                <button type="button" data-preview-tab="yaml" class="preview-tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">🧩 Xem Skill YAML</button>
+              </div>
+              <button id="btn-copy-active-preview" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-[#EBF4FA] text-slate-700 hover:text-[#0F4C81] font-semibold text-xs sm:text-sm border border-slate-200 transition">
+                📋 Copy khung này
+              </button>
+            </div>
+
+            <pre id="detail-code-preview" class="code-preview-box p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-sm leading-relaxed overflow-x-auto whitespace-pre-wrap break-words max-h-[430px] overflow-y-auto"></pre>
+          </div>
+
+          <!-- Usage Notes & Input Examples -->
+          <div id="detail-notes-card" class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <h4 class="text-sm font-bold text-amber-900">💡 Ghi chú cách dùng &amp; Ví dụ đầu vào</h4>
+            <p id="detail-notes-text" class="text-sm text-amber-950/90 whitespace-pre-wrap leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- ==================== CHỨC NĂNG 1: FORM THÊM MỚI / CHỈNH SỬA ==================== -->
+        <div id="editor-view" class="hidden flex-col space-y-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <h2 id="editor-heading" class="text-lg sm:text-xl font-extrabold text-[#0F4C81]">＋ Thêm mới Trợ lý / Gem / Skill</h2>
+            <button id="btn-cancel-edit" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-sm transition">
+              Hủy bỏ
+            </button>
+          </div>
+
+          <form id="item-form" class="space-y-4">
+            <input id="field-id" type="hidden" />
+
+            <!-- 1. Name -->
+            <div>
+              <label for="field-title" class="block text-sm font-bold text-slate-800 mb-1.5">
+                1. Tên Trợ lý / Gem / Skill <span class="text-red-600">*</span>
+              </label>
+              <input id="field-title" type="text" required
+                placeholder="VD: Trợ lý Hội chẩn Tim mạch, Biên kịch Reels Sức khỏe..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/20 outline-none text-base transition" />
+            </div>
+
+            <!-- 2. Source & 3. Category -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="field-source" class="block text-sm font-bold text-slate-800 mb-1.5">2. Nguồn gốc</label>
+                <select id="field-source" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white focus:border-[#0F4C81] outline-none text-base">
+                  <option value="Gemini Gem">Gemini Gem</option>
+                  <option value="ChatGPT Custom GPT">ChatGPT Custom GPT</option>
+                  <option value="Claude Project">Claude Project</option>
+                  <option value="Antigravity Skill">Antigravity Skill</option>
+                  <option value="Siêu Câu Lệnh">Siêu Câu Lệnh</option>
+                  <option value="Kịch bản Video / Y khoa">Kịch bản Video / Y khoa</option>
+                  <option value="Tự soạn">Tự soạn</option>
+                </select>
+              </div>
+              <div>
+                <label for="field-category" class="block text-sm font-bold text-slate-800 mb-1.5">3. Lĩnh vực chuyên môn</label>
+                <select id="field-category" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white focus:border-[#0D9488] outline-none text-base">
+                  <option value="Y khoa &amp; Lâm sàng">Y khoa &amp; Lâm sàng</option>
+                  <option value="Sản xuất Video &amp; Reels">Sản xuất Video &amp; Reels</option>
+                  <option value="Lập trình &amp; Tự động hóa">Lập trình &amp; Tự động hóa</option>
+                  <option value="Học tập &amp; Nghiên cứu">Học tập &amp; Nghiên cứu</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Custom Tags & 4. Source Link -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="field-tags" class="block text-sm font-bold text-slate-800 mb-1.5">Tag bổ sung <span class="font-normal text-slate-500">(cách nhau dấu phẩy)</span></label>
+                <input id="field-tags" type="text" placeholder="VD: CDSS, Dược lý, PWA, Video ngắn"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0D9488] outline-none text-sm sm:text-base transition" />
+              </div>
+              <div>
+                <label for="field-url" class="block text-sm font-bold text-slate-800 mb-1.5">4. Link gốc <span class="font-normal text-slate-500">(Tùy chọn)</span></label>
+                <input id="field-url" type="url" placeholder="https://gemini.google.com/gem/..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0F4C81] outline-none text-sm sm:text-base transition" />
+              </div>
+            </div>
+
+            <!-- 5. System Prompt / Instructions -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="field-prompt" class="block text-sm font-bold text-slate-800">
+                  5. Nội dung Câu lệnh Hệ thống (System Instructions / Prompt) <span class="text-red-600">*</span>
+                </label>
+                <button id="btn-paste-prompt" type="button" class="px-3 py-1.5 rounded-lg bg-[#EBF4FA] hover:bg-[#0F4C81] text-[#0F4C81] hover:text-white font-bold text-xs sm:text-sm border border-[#0F4C81]/25 transition">
+                  📋 Dán nhanh từ Clipboard (Paste)
+                </button>
+              </div>
+              <textarea id="field-prompt" rows="10" required
+                placeholder="Dán toàn bộ hướng dẫn hệ thống của Gemini Gem, ChatGPT Custom GPT hoặc Siêu Câu Lệnh vào đây..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/20 outline-none font-mono text-sm leading-relaxed transition resize-y"></textarea>
+              <div class="flex items-center justify-between text-xs text-slate-500 mt-1">
+                <span>Mẹo: Có thể dán nguyên văn từ Gem/GPT rồi dùng bộ chuyển đổi 1-Click sang Antigravity.</span>
+                <span id="prompt-counter" class="font-semibold text-[#0F4C81] shrink-0 ml-2">0 ký tự • 0 từ</span>
+              </div>
+            </div>
+
+            <!-- 6. Notes & Examples -->
+            <div>
+              <label for="field-notes" class="block text-sm font-bold text-slate-800 mb-1.5">
+                6. Ghi chú cách dùng &amp; Ví dụ đầu vào
+              </label>
+              <textarea id="field-notes" rows="3"
+                placeholder="VD: Thay [CHỦ ĐỀ] bằng tên bệnh lý cần làm video; dùng kèm với model Gemini Flash để chạy nhanh..."
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-[#0D9488] outline-none text-sm sm:text-base transition resize-y"></textarea>
+            </div>
+
+            <!-- Form Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="flex-1 sm:flex-none px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0F4C81] to-[#0D9488] hover:opacity-95 text-white font-bold text-base shadow-md transition">
+                💾 Lưu vào Kho dữ liệu
+              </button>
+              <button id="btn-cancel-edit-bottom" type="button" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base transition">
+                Hủy
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print mt-auto bg-white border-t border-slate-200 py-5 px-4">
+    <div class="max-w-7xl mx-auto text-center space-y-1">
+      <p class="text-sm sm:text-base font-bold text-[#0F4C81]">
+        Kho Lưu Trữ Trợ Lý AI &amp; Chuyển Đổi Google Antigravity — Phát triển bởi Dr Xuân Hạnh
+      </p>
+      <p class="text-xs sm:text-sm text-slate-500">
+        Thành viên cộng đồng Kiến Tạo Cuộc Sống xAI • Lưu trữ cục bộ 100% Offline &amp; xuất chuẩn Skill Google Antigravity.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: CÀI ĐẶT GEMINI API KEY (TÙY CHỌN CHO CHUẨN HÓA AI) ==================== -->
+  <div id="modal-settings" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-settings-title">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto border border-slate-200">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 sticky top-0 bg-white z-10">
+        <h2 id="modal-settings-title" class="text-lg sm:text-xl font-bold text-[#0F4C81]">
+          🔑 Cài đặt Gemini API Key (Chuẩn hóa AI)
+        </h2>
+        <button id="btn-close-settings" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition" aria-label="Đóng">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          Kho lưu trữ, Copy 5 khối, Tải file Skill <code>.md</code> và Sao lưu <code>.json</code> hoạt động <strong>100% không cần API Key</strong>. Chỉ cần nhập Gemini API Key nếu bạn muốn dùng nút <strong>"🤖 Chuẩn hóa bằng AI"</strong>.
+        </p>
+
+        <div>
+          <label for="input-api-key" class="block text-sm font-bold text-slate-700 mb-1.5">Gemini API Key của bạn</label>
+          <div class="relative">
+            <input id="input-api-key" type="password" autocomplete="off" placeholder="Dán khóa API bắt đầu bằng AIza..."
+              class="w-full pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:border-[#0F4C81] focus:ring-2 focus:ring-[#0F4C81]/20 outline-none text-base font-mono" />
+            <button id="btn-toggle-key-vis" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-[#0F4C81] p-1" title="Hiện/Ẩn API Key">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">🔒 Lưu riêng trong <code>localStorage</code> trên trình duyệt của bạn, tự động lọc dấu cách thừa khi dán trên điện thoại.</p>
+        </div>
+
+        <div>
+          <label for="select-gemini-model" class="block text-sm font-bold text-slate-700 mb-1.5">Mô hình AI Gemini</label>
+          <select id="select-gemini-model" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-[#0F4C81] outline-none text-sm sm:text-base">
+            <option value="auto" selected>✨ Tự động chọn Model miễn phí tốt nhất (Auto-Fallback)</option>
+            <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (Siêu tốc)</option>
+            <option value="gemini-flash-latest">gemini-flash-latest (Bản Flash mới nhất)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Dự phòng)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Dự phòng)</option>
+            <option value="gemini-1.5-flash">gemini-1.5-flash (Dự phòng)</option>
+          </select>
+        </div>
+
+        <div id="settings-status-msg" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-save-settings" type="button" class="flex-1 py-3 px-5 rounded-xl bg-[#0F4C81] hover:bg-[#0A365C] text-white font-bold text-sm sm:text-base shadow-sm transition">
+            ✅ Kiểm tra &amp; Lưu cấu hình
+          </button>
+          <button id="btn-clear-api" type="button" class="py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-sm border border-red-200 transition">
+            Xóa Key
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-[#EBF4FA]/70 border border-[#0F4C81]/20 p-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+          <div class="font-bold text-[#0F4C81]">📘 Lấy Gemini API Key miễn phí trong 30 giây:</div>
+          <p>1. Truy cập <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0D9488] underline">aistudio.google.com/apikey</a> bằng Gmail.</p>
+          <p>2. Nhấn <strong>"Create API key"</strong> &rarr; sao chép chuỗi bắt đầu bằng <code>AIza...</code>.</p>
+          <p>3. Dán vào ô trên rồi bấm <strong>"Kiểm tra &amp; Lưu cấu hình"</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HƯỚNG DẪN CÀI ĐẶT APP (PWA) ==================== -->
+  <div id="modal-install-guide" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h2 id="modal-install-title" class="text-lg font-bold text-[#0F4C81]">📲 Cài đặt App ra Màn hình chính</h2>
+        <button id="btn-close-install-guide" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 transition" aria-label="Đóng">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700">
+        <div id="install-native-action" class="hidden">
+          <button id="btn-trigger-native-install" type="button" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#0F4C81] to-[#0D9488] text-white font-bold text-base shadow-md">
+            ⬇️ Cài đặt ứng dụng ngay
+          </button>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <h3 class="font-bold text-[#0F4C81]">🍎 Trên iPhone / iPad (dùng Safari)</h3>
+          <p>Nhấn nút <strong>Chia sẻ (⬆️)</strong> ở cạnh dưới &rarr; chọn <strong>"Thêm vào MH chính"</strong> &rarr; nhấn <strong>"Thêm"</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <h3 class="font-bold text-[#0F766E]">🤖 Trên Android (dùng Chrome)</h3>
+          <p>Nhấn dấu <strong>3 chấm (⋮)</strong> góc trên phải &rarr; chọn <strong>"Cài đặt ứng dụng"</strong> hoặc <strong>"Thêm vào màn hình chính"</strong>.</p>
+        </div>
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5">
+          <h3 class="font-bold text-slate-800">💻 Trên Laptop Windows (Chrome / Edge)</h3>
+          <p>Nhấn biểu tượng <strong>Cài đặt ứng dụng</strong> ở cuối thanh địa chỉ để ghim ra Desktop dùng như phần mềm độc lập.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="./app.js?v=1.0"></script>
+</body>
+</html>
